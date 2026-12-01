@@ -90,6 +90,7 @@
   td:first-child { font-weight: 500; }
   td.via { color: var(--muted); white-space: nowrap; }
   .pill { display: inline-block; white-space: nowrap; font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .pill.done { background: var(--good-soft); color: var(--good); }
   .pill.built { background: var(--warn-soft); color: var(--warn); }
   .pill.now { background: var(--accent-soft); color: var(--accent-text); }
   .pill.todo { background: var(--neutral-soft); color: var(--muted); }
@@ -219,7 +220,7 @@
   <section id="wel">
     <h2>Wat we wel kunnen</h2>
     <p class="intro">Realworks laat vooral lezen toe. Terugschrijven kan alleen voor leads, statistieken, zoekopdrachten en een paar relatiegegevens. Wat al gebouwd is, draait nu op voorbeelddata: er is nog niets echt verbonden met Realworks of HousApp. Een koppeling gaat pas live als een kantoor de API activeert en een token geeft.</p>
-    <div class="legend"><span class="pill built">Gebouwd, nog niet gekoppeld</span><span class="pill now">In deze planning</span><span class="pill todo">Kan, nog niet gebouwd</span></div>
+    <div class="legend"><span class="pill done">Klaar</span><span class="pill built">Gebouwd, nog niet gekoppeld</span><span class="pill now">In deze planning</span><span class="pill todo">Kan, nog niet gebouwd</span></div>
     <div class="card table-wrap">
       <table>
         <thead><tr><th>Wat</th><th>Via</th><th>Status</th></tr></thead>
@@ -229,7 +230,7 @@
           <tr><td>Woningaanbod lezen</td><td class="via">Wonen API</td><td><span class="pill built">Gebouwd, nog niet gekoppeld</span></td></tr>
           <tr><td>Leads als aanvraag naar Realworks sturen</td><td class="via">Wonen API</td><td><span class="pill built">Gebouwd, nog niet gekoppeld</span></td></tr>
           <tr><td>Bezichtigingen ontvangen uit HousApp</td><td class="via">Eigen webhook</td><td><span class="pill built">Gebouwd, nog niet gekoppeld</span></td></tr>
-          <tr><td>Objectinformatie met AI voorbereiden, kopieerklaar voor Realworks</td><td class="via">Eigen portaal</td><td><span class="pill now">In deze planning</span></td></tr>
+          <tr><td>Objectinformatie met AI voorbereiden, kopieerklaar voor Realworks</td><td class="via">Eigen portaal</td><td><span class="pill done">Klaar</span></td></tr>
           <tr><td>Met één klik naar het juiste Realworks-scherm: nieuw object, woning of relatie</td><td class="via">Directe link</td><td><span class="pill now">In deze planning</span></td></tr>
           <tr><td>Taken lezen</td><td class="via">Taken API</td><td><span class="pill todo">Nog niet gebouwd</span></td></tr>
           <tr><td>Bedrijfspanden en nieuwbouwprojecten lezen</td><td class="via">Business, Nieuwbouw API</td><td><span class="pill todo">Nog niet gebouwd</span></td></tr>
