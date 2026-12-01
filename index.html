@@ -119,21 +119,21 @@
   .timeline { padding: 20px; }
   .tl-head h3 { margin: 0; font-size: 17px; }
   .tl-head p { margin: 2px 0 18px; color: var(--muted); font-size: 14px; }
-  .tl { --name: 230px; display: grid; grid-template-columns: var(--name) repeat(19, minmax(0, 1fr)); row-gap: 6px; position: relative; }
+  .tl { --name: 230px; display: grid; grid-template-columns: var(--name) repeat(18, minmax(0, 1fr)); row-gap: 6px; position: relative; }
   .tl .day { font-size: 12px; line-height: 1.25; color: var(--muted); text-align: center; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
   .tl .day small { display: block; font-size: 10.5px; color: var(--faint); text-transform: uppercase; letter-spacing: .03em; }
   .tl .day.we { color: var(--faint); opacity: .7; }
   .tl .lane { grid-column: 1 / -1; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); margin-top: 16px; }
   .tl .name { grid-column: 1; font-size: 14.5px; padding: 6px 12px 6px 0; align-self: center; }
   .tl .name.key { font-weight: 600; }
-  .tl .track { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(19, minmax(0, 1fr)); align-items: center; min-height: 34px; position: relative; }
+  .tl .track { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); align-items: center; min-height: 34px; position: relative; }
   .tl .bar { height: 16px; border-radius: 999px; background: var(--bar); }
   .tl .bar.us { background: color-mix(in srgb, var(--accent) 40%, var(--surface)); }
   .tl .ms { justify-self: center; width: 14px; height: 14px; transform: rotate(45deg); border-radius: 2px; background: var(--faint); position: relative; }
   .tl .ms.key { background: var(--accent); width: 16px; height: 16px; }
   .tl .ms-label { font-size: 12.5px; color: var(--muted); justify-self: end; padding-right: 8px; white-space: nowrap; }
   .tl .ms-label.key { color: var(--text); font-weight: 600; }
-  .tl .bg { position: absolute; inset: 0 0 0 var(--name); display: grid; grid-template-columns: repeat(19, minmax(0, 1fr)); pointer-events: none; }
+  .tl .bg { position: absolute; inset: 0 0 0 var(--name); display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); pointer-events: none; }
   .tl .bg span { border-left: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
   .tl .bg span.we { background: var(--weekend); }
   .tl .bg span.go { border-left: 0; background: linear-gradient(var(--accent), var(--accent)) center / 1.5px 100% no-repeat; opacity: .45; }
@@ -141,7 +141,7 @@
   .tl-foot { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; font-size: 13.5px; color: var(--muted); }
   .tl-foot i { display: inline-block; width: 22px; height: 10px; border-radius: 999px; vertical-align: middle; margin-right: 6px; }
 
-  .weeks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .weeks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
   .week { padding: 18px 20px; }
   .week h3 { margin: 0 0 4px; font-size: 16px; }
   .week .when { font-size: 13px; color: var(--faint); }
@@ -172,7 +172,7 @@
     .limit { grid-template-columns: 1fr; gap: 10px; }
     .weeks, .checks { grid-template-columns: 1fr; }
     .sources { columns: 1; }
-    .tl { --name: 0px; grid-template-columns: repeat(19, minmax(0, 1fr)); }
+    .tl { --name: 0px; grid-template-columns: repeat(18, minmax(0, 1fr)); }
     .tl .day.corner { display: none; }
     .tl .name { grid-column: 1 / -1; padding: 8px 0 0; }
     .tl .track { grid-column: 1 / -1; }
@@ -193,12 +193,12 @@
   <div class="wrap">
     <span class="eyebrow">Makelaarsportaal · plan</span>
     <h1>Realworks-koppeling en AI-objectinvoer</h1>
-    <p class="lead">In drie weken maken we het portaal klaar als werkplek bovenop Realworks: koppelingen om te lezen en leads door te sturen, plus AI die objectinformatie voorbereidt die de makelaar in Realworks overneemt. Objecten zelf aanmaken in Realworks kan niet via de API. Dat blijft een handmatige stap.</p>
-    <div class="meta"><span>Stand van 12 november 2026</span><span>Looptijd: 16 november t/m 4 december 2026</span></div>
+    <p class="lead">De planning is op 1 december bijgesteld: het besluit over een extensie of import schuift van 4 naar 18 december. De bouw van week 1 en 2 is klaar; de pilot wacht op een pilotkantoor, het gesprek met Realworks en de eerste uitrol op ons eigen cluster. Objecten zelf aanmaken in Realworks kan niet via de API; dat blijft een handmatige stap.</p>
+    <div class="meta"><span>Stand van 1 december 2026 (planning bijgesteld)</span><span>Looptijd: 16 november t/m 18 december 2026</span></div>
     <div class="kpis">
-      <div class="kpi"><b>15 werkdagen</b><span>van eerste bouw tot besluit</span></div>
+      <div class="kpi"><b>Week 1 en 2 klaar</b><span>objectinvoer, onboarding, Next.js-update, GitLab-uitrol</span></div>
       <div class="kpi"><b>5 van 10</b><span>koppelingen gebouwd, nog niet gekoppeld (voorbeelddata)</span></div>
-      <div class="kpi"><b>4 december</b><span>besluit: extensie, import of kopieerblokken</span></div>
+      <div class="kpi"><b>18 december</b><span>besluit: extensie, import of kopieerblokken</span></div>
     </div>
   </div>
 </header>
@@ -272,41 +272,37 @@
 
   <section id="planning">
     <h2>Planning</h2>
-    <p class="intro">Week 1 levert de AI-objectinvoer met kopieerblokken, met een interne demo op vrijdag 20 november. In week 2 stemmen we de koppeling af op de echte Realworks-documentatie, bouwen we directe links naar de juiste Realworks-schermen en maken we de onboarding per kantoor klaar. In week 3 draait de pilot bij één kantoor en verwerken we de feedback.</p>
+    <p class="intro">Klaar: objectinvoer met AI (BAG, EP-Online, kopieerblokken), onboarding per kantoor met versleutelde tokens, de beveiligingsupdate van Next.js en de uitrol via GitLab naar Kubernetes met PostgreSQL (nog niet ingericht). Deze week maken we de database veilig voor echte klantdata; volgende week volgen de eerste uitrol en de pilot met de objectinvoer, de week daarna de Realworks-koppeling in de pilot en het besluit.</p>
     <div class="card timeline">
-      <div class="tl-head"><h3>Op 4 december besluiten we hoe objecten naar Realworks gaan</h3><p>Per dag, 16 november t/m 4 december 2026</p></div>
-      <div class="tl" role="img" aria-label="Tijdlijn van 16 november tot en met 4 december 2026">
-        <div class="bg" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span class="we"></span><span class="we"></span><span></span><span></span><span></span><span></span><span></span><span class="we"></span><span class="we"></span><span></span><span></span><span></span><span></span><span class="go"></span></div>
+      <div class="tl-head"><h3>Op 18 december besluiten we hoe objecten naar Realworks gaan</h3><p>Bijgestelde planning per dag, 1 t/m 18 december 2026</p></div>
+      <div class="tl" role="img" aria-label="Tijdlijn van 1 tot en met 18 december 2026">
+        <div class="bg" aria-hidden="true"><span></span><span></span><span></span><span></span><span class="we"></span><span class="we"></span><span></span><span></span><span></span><span></span><span></span><span class="we"></span><span class="we"></span><span></span><span></span><span></span><span></span><span class="go"></span></div>
         <div class="day corner"></div>
-        <div class="day"><small>ma</small>16</div><div class="day"><small>di</small>17</div><div class="day"><small>wo</small>18</div><div class="day"><small>do</small>19</div><div class="day"><small>vr</small>20</div><div class="day we"><small>za</small>21</div><div class="day we"><small>zo</small>22</div><div class="day"><small>ma</small>23</div><div class="day"><small>di</small>24</div><div class="day"><small>wo</small>25</div><div class="day"><small>do</small>26</div><div class="day"><small>vr</small>27</div><div class="day we"><small>za</small>28</div><div class="day we"><small>zo</small>29</div><div class="day"><small>ma</small>30</div><div class="day"><small>di</small>1</div><div class="day"><small>wo</small>2</div><div class="day"><small>do</small>3</div><div class="day"><small>vr</small>4</div>
+        <div class="day"><small>di</small>1</div><div class="day"><small>wo</small>2</div><div class="day"><small>do</small>3</div><div class="day"><small>vr</small>4</div><div class="day we"><small>za</small>5</div><div class="day we"><small>zo</small>6</div><div class="day"><small>ma</small>7</div><div class="day"><small>di</small>8</div><div class="day"><small>wo</small>9</div><div class="day"><small>do</small>10</div><div class="day"><small>vr</small>11</div><div class="day we"><small>za</small>12</div><div class="day we"><small>zo</small>13</div><div class="day"><small>ma</small>14</div><div class="day"><small>di</small>15</div><div class="day"><small>wo</small>16</div><div class="day"><small>do</small>17</div><div class="day"><small>vr</small>18</div>
 
-        <div class="lane">Week 1 · AI-objectinvoer</div>
-        <div class="name">BAG en energielabel ophalen</div><div class="track"><div class="bar us" style="grid-column:1/3"></div></div>
-        <div class="name">AI-teksten met goedkeuring</div><div class="track"><div class="bar us" style="grid-column:3/5"></div></div>
-        <div class="name">Kopieerblokken per tabblad</div><div class="track"><div class="bar us" style="grid-column:4/6"></div></div>
-        <div class="name">Interne demo</div><div class="track"><div class="ms-label" style="grid-column:1/5">vr 20 nov</div><div class="ms" style="grid-column:5"></div></div>
-        <div class="lane">Week 2 · Koppeling</div>
-        <div class="name">Paden en velden afstemmen</div><div class="track"><div class="bar us" style="grid-column:8/11"></div></div>
+        <div class="lane">Bouw (wij)</div>
+        <div class="name">Databasemigraties</div><div class="track"><div class="bar us" style="grid-column:1/3"></div></div>
+        <div class="name">Eerste uitrol op ons cluster</div><div class="track"><div class="bar us" style="grid-column:7/9"></div></div>
+        <div class="name">Pilot objectinvoer</div><div class="track"><div class="bar us" style="grid-column:8/12"></div></div>
+        <div class="name">Paden en velden afstemmen</div><div class="track"><div class="bar us" style="grid-column:9/11"></div></div>
         <div class="name">Directe links naar Realworks</div><div class="track"><div class="bar us" style="grid-column:10/12"></div></div>
-        <div class="name">Onboarding per kantoor</div><div class="track"><div class="bar us" style="grid-column:11/13"></div></div>
-        <div class="lane">Week 3 · Pilot</div>
-        <div class="name">Pilot met één kantoor</div><div class="track"><div class="bar us" style="grid-column:15/18"></div></div>
-        <div class="name">Verbeteren na feedback</div><div class="track"><div class="bar us" style="grid-column:17/19"></div></div>
-        <div class="name key">Besluit: extensie of import</div><div class="track"><div class="ms-label key" style="grid-column:13/19">vr 4 dec</div><div class="ms key" style="grid-column:19"></div></div>
+        <div class="name">Koppeling in de pilot</div><div class="track"><div class="bar us" style="grid-column:14/17"></div></div>
+        <div class="name key">Besluit: extensie of import</div><div class="track"><div class="ms-label key" style="grid-column:13/18">vr 18 dec</div><div class="ms key" style="grid-column:18"></div></div>
         <div class="lane">Afspraken (jullie)</div>
-        <div class="name">Realworks: gesprek, voorwaarden</div><div class="track"><div class="bar" style="grid-column:1/4"></div></div>
-        <div class="name">Jurist: verwerkersovereenkomst</div><div class="track"><div class="bar" style="grid-column:3/13"></div></div>
-        <div class="name">HousApp benaderen</div><div class="track"><div class="bar" style="grid-column:4/5"></div></div>
-        <div class="name">Pilotkantoor vinden</div><div class="track"><div class="bar" style="grid-column:8/13"></div></div>
+        <div class="name">Gesprek met Realworks</div><div class="track"><div class="bar" style="grid-column:1/16"></div></div>
+        <div class="name">Pilotkantoor vastleggen</div><div class="track"><div class="bar" style="grid-column:1/5"></div></div>
+        <div class="name">Gegevens GitLab en cluster</div><div class="track"><div class="bar" style="grid-column:1/5"></div></div>
+        <div class="name">HousApp benaderen</div><div class="track"><div class="bar" style="grid-column:1/12"></div></div>
       </div>
       <div class="tl-foot"><span><i style="background:color-mix(in srgb, var(--accent) 40%, var(--surface))"></i>Bouw</span><span><i style="background:var(--bar)"></i>Afspraken</span><span><i style="background:var(--weekend);border:1px solid var(--border)"></i>Weekend</span></div>
     </div>
     <div class="weeks">
-      <div class="card week"><h3>Week 1: AI-objectinvoer</h3><div class="when">16 t/m 20 november</div><ul><li>BAG- en energielabelgegevens ophalen op adres</li><li>AI-teksten met voorstel en goedkeuring</li><li>Kopieerblokken per Realworks-tabblad</li><li>Interne demo op vrijdag</li></ul></div>
-      <div class="card week"><h3>Week 2: koppeling</h3><div class="when">23 t/m 27 november</div><ul><li>Paden en veldnamen afstemmen op de Realworks-documentatie</li><li>Directe links: met één klik naar nieuw object, woning of relatie in Realworks</li><li>Onboarding per kantoor: checklist, activatie en tokens</li><li>Pilotkantoor vastleggen</li></ul></div>
-      <div class="card week"><h3>Week 3: pilot</h3><div class="when">30 november t/m 4 december</div><ul><li>Pilot bij één kantoor met eigen tokens</li><li>Verbeteren op basis van de feedback</li><li>Besluit over extensie of import op vrijdag</li></ul></div>
+      <div class="card week"><h3>Klaar (week 1 en 2)</h3><div class="when">16 t/m 27 november</div><ul><li>Objectinvoer met AI: BAG, EP-Online, AI-teksten, kopieerblokken</li><li>Onboarding per kantoor met versleutelde tokens</li><li>Beveiligingsupdate Next.js</li><li>Uitrol via GitLab naar Kubernetes met PostgreSQL (nog in te richten)</li></ul></div>
+      <div class="card week"><h3>Deze week: database veilig</h3><div class="when">1 t/m 4 december</div><ul><li>Databasemigraties stap voor stap, veilig voor echte klantdata</li><li>Jullie: pilotkantoor, gesprek met Realworks inplannen, gegevens GitLab en cluster</li></ul></div>
+      <div class="card week"><h3>Uitrol en pilot objectinvoer</h3><div class="when">7 t/m 11 december</div><ul><li>Eerste uitrol op ons cluster</li><li>Pilot met de objectinvoer bij één kantoor</li><li>Paden, velden en directe links zodra de input er is</li></ul></div>
+      <div class="card week"><h3>Koppeling en besluit</h3><div class="when">14 t/m 18 december</div><ul><li>Realworks-koppeling in de pilot, met de tokens van het kantoor</li><li>Besluit over extensie of import op vrijdag 18 december</li></ul></div>
     </div>
-    <p class="intro" style="margin-top:20px">De bouw doen wij. De gesprekken met Realworks, de jurist, HousApp en het pilotkantoor liggen bij jullie. De verwerkersovereenkomst moet rond zijn voordat de pilot met echte klantdata start. Het besluit op 4 december hangt af van wat Realworks antwoordt over de extensie en een objectimport.</p>
+    <p class="intro" style="margin-top:20px">De bouw doen wij; het gesprek met Realworks, het pilotkantoor, HousApp en de gegevens voor GitLab en het cluster liggen bij jullie. De paden en directe links bouwen we zodra de Realworks-documentatie en de adressen uit de adresbalk er zijn. Het besluit op 18 december kan pas na het gesprek met Realworks.</p>
   </section>
 
   <section id="open">
@@ -334,6 +330,7 @@
       <div class="card check-card" data-group="product"><h3>Product <small></small></h3>
         <label><input type="checkbox"><span>Demo alleen met nepdata, nooit met echte klantdata</span></label>
         <label><input type="checkbox"><span>Adressen uit de Realworks-adresbalk aanleveren (nieuw object, woning, relatie)</span></label>
+        <label><input type="checkbox"><span>Gegevens van de beheerder voor GitLab en het cluster (adres, agent, hostnaam, PostgreSQL)</span></label>
         <label><input type="checkbox"><span>Kantoor zoeken voor een pilot (met eigen Realworks-tokens)</span></label>
       </div>
     </div>
@@ -353,12 +350,12 @@
 </main>
 
 <footer>
-  <div class="wrap"><span>Makelaarsportaal · plan, stand van 12 november 2026</span><button class="theme-btn" type="button" id="theme">Thema wisselen</button></div>
+  <div class="wrap"><span>Makelaarsportaal · plan, stand van 1 december 2026</span><button class="theme-btn" type="button" id="theme">Thema wisselen</button></div>
 </footer>
 
 <script>
   // Vinkjes per browser onthouden (werkt ook zonder opslag).
-  const KEY = 'plan-checks-v2';
+  const KEY = 'plan-checks-v3';
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
   document.querySelectorAll('.check-card').forEach((card) => {
