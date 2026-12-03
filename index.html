@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Plan Realworks-koppeling en AI-objectinvoer</title>
-<meta name="description" content="Wat het makelaarsportaal wel en niet kan met de Realworks-API's, de aanpak voor AI-objectinvoer en de planning tot het besluit op 18 december 2026.">
+<meta name="description" content="Wat het makelaarsportaal wel en niet kan met de Realworks-API's, de aanpak voor AI-objectinvoer en de planning voor twee mensen tot eind januari 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -117,15 +117,19 @@
   .later p { margin: 0; font-size: 15px; color: var(--muted); }
 
   /* Planning */
-  .plan td.when { white-space: nowrap; color: var(--muted); }
-  .plan td.done-when { white-space: nowrap; color: var(--good); font-weight: 600; }
-  .plan tr.wk td { background: var(--bg); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); padding: 10px 18px; }
-  .plan tr.key td { font-weight: 600; }
-  .plan tr.is-done td:first-child { color: var(--muted); }
+  .stack td.when { white-space: nowrap; color: var(--muted); }
+  .stack td.done-when { white-space: nowrap; color: var(--good); font-weight: 600; }
+  .stack tr.off td { color: var(--faint); font-style: italic; }
+  .stack ul { margin: 0; padding-left: 18px; }
+  .stack li { margin: 2px 0; }
+  .stack li.done { color: var(--muted); }
+  .stack li.done::marker { content: "✓  "; color: var(--good); }
+  .stack small { color: var(--faint); font-size: 13px; }
   .who { display: inline-block; white-space: nowrap; font-size: 12.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; }
-  .who.wij { background: var(--accent-soft); color: var(--accent-text); }
-  .who.jullie { background: var(--warn-soft); color: var(--warn); }
+  .who.a { background: var(--accent-soft); color: var(--accent-text); }
+  .who.b { background: var(--warn-soft); color: var(--warn); }
   .who.samen { background: var(--neutral-soft); color: var(--muted); }
+  h3.sub { font-size: 17px; margin: 28px 0 10px; }
   .note { margin: 14px 0 0; font-size: 15px; color: var(--muted); max-width: 70ch; }
 
   /* Checklists */
@@ -151,15 +155,11 @@
     .checks { grid-template-columns: 1fr; }
     .sources { columns: 1; }
     td, th { padding: 12px 14px; }
-    .plan thead { display: none; }
-    .plan tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
-    .plan tr:last-child { border-bottom: 0; }
-    .plan td { padding: 0; border: 0; }
-    .plan td:nth-child(2) { grid-column: 2; grid-row: 1; }
-    .plan td:nth-child(3), .plan td:nth-child(4) { grid-column: 1 / -1; font-size: 14px; }
-    .plan td:nth-child(4) { color: var(--muted); }
-    .plan tr.wk { display: block; padding: 0; }
-    .plan tr.wk td { display: block; padding: 10px 14px; }
+    .stack thead { display: none; }
+    .stack tr { display: block; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    .stack tr:last-child { border-bottom: 0; }
+    .stack td { display: block; padding: 2px 0; border: 0; white-space: normal; }
+    .stack td[data-label]::before { content: attr(data-label); display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--faint); margin-top: 6px; }
   }
   @media print {
     nav.toc, .theme-btn { display: none; }
@@ -174,12 +174,12 @@
   <div class="wrap">
     <span class="eyebrow">Makelaarsportaal · plan</span>
     <h1>Realworks-koppeling en AI-objectinvoer</h1>
-    <p class="lead">Op vrijdag 18 december besluiten we hoe objecten naar Realworks gaan. Daarvoor draait het portaal vanaf dinsdag 8 december bij één pilotkantoor. HousApp valt buiten het plan: we stappen ervan af.</p>
-    <div class="meta"><span>Stand van 2 december 2026</span><span>Looptijd: 16 november t/m 18 december 2026</span></div>
+    <p class="lead">We pakken het portaal met z’n tweeën op; ieder is eigenaar van eigen modules. De pilot draait vanaf dinsdag 8 december bij een kantoor in Woerden, op 18 december besluiten we hoe objecten naar Realworks gaan, en eind januari zijn communicatie, transacties en ondertekenen af. HousApp valt buiten het plan.</p>
+    <div class="meta"><span>Stand van 3 december 2026</span><span>Looptijd: 16 november 2026 t/m 29 januari 2027</span></div>
     <div class="kpis">
-      <div class="kpi"><b>Bouw tot nu toe klaar</b><span>objectinvoer, onboarding, GitLab-uitrol, databasemigraties</span></div>
-      <div class="kpi"><b>4 van 9</b><span>koppelingen gebouwd, nog niet gekoppeld (voorbeelddata)</span></div>
-      <div class="kpi"><b>Vr 4 december</b><span>alles van jullie kant binnen, anders schuift de pilot</span></div>
+      <div class="kpi"><b>2 mensen</b><span>Hugo: uitrol, objecten, Realworks, transacties · Collega: communicatie, ondertekenen</span></div>
+      <div class="kpi"><b>Di 8 december</b><span>pilot start bij het kantoor in Woerden</span></div>
+      <div class="kpi"><b>29 januari</b><span>communicatie, transacties en ondertekenen af</span></div>
     </div>
   </div>
 </header>
@@ -252,34 +252,40 @@
 
   <section id="planning">
     <h2>Planning</h2>
-    <p class="intro">Wat er moet gebeuren tot het besluit op 18 december, wie het doet en wanneer het af is.</p>
+    <p class="intro">Twee mensen, ieder eigenaar van eigen modules: Hugo neemt uitrol, objecten, de Realworks-koppeling en transacties; de collega neemt communicatie en documenten met ondertekenen. Zo werken ze zelden in dezelfde code.</p>
+    <h3 class="sub">Wie doet wat</h3>
     <div class="card table-wrap">
-      <table class="plan">
-        <thead><tr><th>Wat</th><th>Wie</th><th>Uiterlijk</th><th>Klaar als</th></tr></thead>
+      <table class="stack">
+        <thead><tr><th>Module</th><th>Wie</th><th>Nu</th><th>Af als</th><th>Uiterlijk</th></tr></thead>
         <tbody>
-          <tr class="wk"><td colspan="4">Week 1 · 1 t/m 4 december</td></tr>
-          <tr class="is-done"><td>Databasemigraties</td><td><span class="who wij">Wij</span></td><td class="done-when">✓ 1 dec</td><td>Schemawijzigingen gaan via geteste migratiebestanden, veilig voor echte klantdata</td></tr>
-          <tr class="is-done"><td>Gespreksagenda Realworks en pilothandleiding</td><td><span class="who wij">Wij</span></td><td class="done-when">✓ 1 dec</td><td>Beide documenten liggen klaar</td></tr>
-          <tr><td>Gegevens GitLab en cluster</td><td><span class="who jullie">Jullie</span></td><td class="when">vr 4 dec</td><td>Project met spiegel, agent, hostnaam, PostgreSQL en CI-variabelen staan klaar</td></tr>
-          <tr><td>Pilotkantoor vastleggen</td><td><span class="who jullie">Jullie</span></td><td class="when">vr 4 dec</td><td>Kantoor, contactpersoon en naam en e-mail van elke makelaar zijn bekend</td></tr>
-          <tr><td>Gesprek met Realworks inplannen</td><td><span class="who jullie">Jullie</span></td><td class="when">vr 4 dec</td><td>Datum staat, uiterlijk dinsdag 15 december</td></tr>
-          <tr><td>AI-sleutel (Anthropic) in GitLab</td><td><span class="who jullie">Jullie</span></td><td class="when">vr 4 dec</td><td>Sleutel met uitgavenlimiet staat als afgeschermde variabele</td></tr>
-          <tr class="wk"><td colspan="4">Week 2 · 7 t/m 11 december</td></tr>
-          <tr><td>Adressen uit de Realworks-adresbalk</td><td><span class="who jullie">Jullie</span></td><td class="when">ma 7 dec</td><td>Links van de schermen nieuw object, woning en relatie</td></tr>
-          <tr><td>Eerste uitrol op ons cluster</td><td><span class="who wij">Wij</span></td><td class="when">di 8 dec</td><td>Portaal bereikbaar op eigen adres, health-check groen</td></tr>
-          <tr><td>Accounts pilotkantoor</td><td><span class="who wij">Wij</span></td><td class="when">di 8 dec</td><td>Elke makelaar van het pilotkantoor kan inloggen</td></tr>
-          <tr><td>Pilot objectinvoer</td><td><span class="who jullie">Pilotkantoor</span></td><td class="when">di 8 t/m vr 18 dec</td><td>Minstens 5 echte objecten via het portaal in Realworks gezet, met feedback</td></tr>
-          <tr><td>Directe links naar Realworks</td><td><span class="who wij">Wij</span></td><td class="when">vr 11 dec</td><td>Eén klik opent het juiste Realworks-scherm</td></tr>
-          <tr><td>Paden en veldnamen van de API</td><td><span class="who wij">Wij</span></td><td class="when">vr 11 dec</td><td>Afgestemd op de Realworks-documentatie</td></tr>
-          <tr class="wk"><td colspan="4">Week 3 · 14 t/m 18 december</td></tr>
-          <tr><td>Gesprek met Realworks</td><td><span class="who jullie">Jullie</span></td><td class="when">di 15 dec</td><td>Antwoord op de vragen uit de gespreksagenda</td></tr>
-          <tr><td>Realworks-koppeling live bij pilotkantoor</td><td><span class="who wij">Wij</span></td><td class="when">wo 16 dec</td><td>Relaties, agenda en aanbod komen binnen met het token van het kantoor</td></tr>
-          <tr><td>Evaluatie pilot</td><td><span class="who samen">Samen</span></td><td class="when">do 17 dec</td><td>Lijst van wat werkt en wat beter moet</td></tr>
-          <tr class="key"><td>Besluit: extensie, import of kopieerblokken</td><td><span class="who samen">Samen</span></td><td class="when">vr 18 dec</td><td>Keuze vastgelegd op basis van pilot en gesprek</td></tr>
+          <tr><td>Uitrol en beheer</td><td data-label="Wie"><span class="who a">Hugo</span></td><td data-label="Nu">Pijplijn en Kubernetes-bestanden klaar, nog niet ingericht</td><td data-label="Af als">Portaal draait op ons cluster, met back-ups en accounts voor het pilotkantoor</td><td class="when" data-label="Uiterlijk">di 8 dec</td></tr>
+          <tr><td>Objecten</td><td data-label="Wie"><span class="who a">Hugo</span></td><td data-label="Nu">Objectinvoer met AI klaar</td><td data-label="Af als">Pilot loopt; één klik opent het juiste Realworks-scherm</td><td class="when" data-label="Uiterlijk">vr 11 dec</td></tr>
+          <tr><td>Realworks-koppeling</td><td data-label="Wie"><span class="who a">Hugo</span></td><td data-label="Nu">Gebouwd, draait op voorbeelddata</td><td data-label="Af als">Relaties, agenda en aanbod van het pilotkantoor komen binnen</td><td class="when" data-label="Uiterlijk">wo 16 dec</td></tr>
+          <tr><td>Transacties</td><td data-label="Wie"><span class="who a">Hugo</span></td><td data-label="Nu">Leeg</td><td data-label="Af als">Per verkocht object: biedingen, voorbehouden met deadlines, koopovereenkomst en stappen naar de notaris</td><td class="when" data-label="Uiterlijk">vr 29 jan</td></tr>
+          <tr><td>Instellingen: wachtwoord wijzigen</td><td data-label="Wie"><span class="who b">Collega</span></td><td data-label="Nu">Ontbreekt</td><td data-label="Af als">Een makelaar kiest zelf een nieuw wachtwoord</td><td class="when" data-label="Uiterlijk">ma 7 dec</td></tr>
+          <tr><td>Communicatie</td><td data-label="Wie"><span class="who b">Collega</span></td><td data-label="Nu">Inbox, WhatsApp en notificaties werken, maar versturen staat in logmodus</td><td data-label="Af als">E-mail en WhatsApp gaan echt de deur uit en antwoorden komen in de inbox</td><td class="when" data-label="Uiterlijk">vr 15 jan</td></tr>
+          <tr><td>Documenten en ondertekenen</td><td data-label="Wie"><span class="who b">Collega</span></td><td data-label="Nu">Documenten en templates werken; ondertekenen is leeg</td><td data-label="Af als">Document ter ondertekening versturen, status volgen, getekende PDF terug in het dossier</td><td class="when" data-label="Uiterlijk">vr 29 jan</td></tr>
+          <tr class="off"><td>Later</td><td data-label="Wie">—</td><td data-label="Nu">Marketing, AI Studio, Analytics, telefonie en klantportaal blijven zoals ze zijn</td><td data-label="Af als">Na januari opnieuw inplannen</td><td class="when" data-label="Uiterlijk">—</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">Alles hangt aan elkaar: zonder de gegevens van de beheerder geen uitrol, zonder uitrol geen pilot, en zonder gesprek met Realworks geen besluit. Komt iets van jullie kant later, dan schuift wat erna komt mee.</p>
+    <h3 class="sub">Per week</h3>
+    <div class="card table-wrap">
+      <table class="stack">
+        <thead><tr><th>Week</th><th>Hugo</th><th>Collega</th></tr></thead>
+        <tbody>
+          <tr><td class="when">3–4 dec</td><td data-label="Hugo"><ul><li class="done">Render, HousApp en drukke demodata eruit</li><li>Gegevens GitLab en cluster bij de beheerder ophalen <small>vr 4</small></li></ul></td><td data-label="Collega"><ul><li>Inwerken: portaal lokaal draaien, code en plan doornemen</li><li>AI-sleutel (Anthropic) in GitLab <small>vr 4</small></li></ul></td></tr>
+          <tr><td class="when">7–11 dec</td><td data-label="Hugo"><ul><li>Eerste uitrol op ons cluster <small>di 8</small></li><li>Accounts pilotkantoor, start pilot <small>di 8</small></li><li>Directe links en API-paden Realworks <small>vr 11</small></li></ul></td><td data-label="Collega"><ul><li>Wachtwoord wijzigen <small>ma 7</small></li><li>Adresbalk-links ophalen bij het pilotkantoor <small>ma 7</small></li><li>E-mail echt versturen: afzenderdomein en Resend <small>vr 11</small></li></ul></td></tr>
+          <tr><td class="when">14–18 dec</td><td data-label="Hugo"><ul><li>Realworks-gesprek <small>di 15</small></li><li>Realworks-koppeling live bij het pilotkantoor <small>wo 16</small></li><li>Samen: evaluatie <small>do 17</small> en besluit <small>vr 18</small></li></ul></td><td data-label="Collega"><ul><li>Antwoorden per e-mail terug in de inbox <small>vr 18</small></li><li>Samen: evaluatie <small>do 17</small> en besluit <small>vr 18</small></li></ul></td></tr>
+          <tr class="off"><td class="when">21 dec – 1 jan</td><td colspan="2">Kerstvakantie</td></tr>
+          <tr><td class="when">4–8 jan</td><td data-label="Hugo"><ul><li>Transacties: overzicht per object en biedingen</li></ul></td><td data-label="Collega"><ul><li>WhatsApp Business-account bij Meta aanvragen en koppelen</li></ul></td></tr>
+          <tr><td class="when">11–15 jan</td><td data-label="Hugo"><ul><li>Transacties: voorbehouden met deadlines en herinneringen</li></ul></td><td data-label="Collega"><ul><li>WhatsApp versturen en ontvangen live; notificaties per e-mail <small>communicatie af vr 15</small></li></ul></td></tr>
+          <tr><td class="when">18–22 jan</td><td data-label="Hugo"><ul><li>Transacties: koopovereenkomst uit template, stappen naar de notaris</li></ul></td><td data-label="Collega"><ul><li>Ondertekenen: aanbieder kiezen en koppelen</li></ul></td></tr>
+          <tr><td class="when">25–29 jan</td><td data-label="Hugo"><ul><li>Transacties testen bij het pilotkantoor <small>af vr 29</small></li></ul></td><td data-label="Collega"><ul><li>Ondertekenen: versturen, status, getekende PDF in het dossier; testen <small>af vr 29</small></li></ul></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">De uitrol is het knelpunt: zonder de gegevens van de beheerder geen uitrol, zonder uitrol geen pilot. Het besluit op 18 december kan pas na het Realworks-gesprek. De kerstvakantie is een aanname; schuift die, dan schuift januari mee.</p>
   </section>
 
   <section id="open">
@@ -305,7 +311,7 @@
         <label><input type="checkbox"><span>Demo alleen met nepdata, nooit met echte klantdata</span></label>
         <label><input type="checkbox"><span>Adressen uit de Realworks-adresbalk aanleveren (nieuw object, woning, relatie)</span></label>
         <label><input type="checkbox"><span>Gegevens van de beheerder voor GitLab en het cluster (adres, agent, hostnaam, PostgreSQL)</span></label>
-        <label><input type="checkbox"><span>Kantoor zoeken voor een pilot (met eigen Realworks-tokens)</span></label>
+        <label><input type="checkbox" checked><span>Pilotkantoor vastleggen (Woerden)</span></label>
       </div>
     </div>
   </section>
@@ -324,7 +330,7 @@
 </main>
 
 <footer>
-  <div class="wrap"><span>Makelaarsportaal · plan, stand van 2 december 2026</span><button class="theme-btn" type="button" id="theme">Thema wisselen</button></div>
+  <div class="wrap"><span>Makelaarsportaal · plan, stand van 3 december 2026</span><button class="theme-btn" type="button" id="theme">Thema wisselen</button></div>
 </footer>
 
 <script>
