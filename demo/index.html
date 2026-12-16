@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rondleiding makelaarsportaal</title>
+<meta name="description" content="Interactieve rondleiding door het makelaarsportaal zoals het er nu voor staat, met screenshots en uitleg per scherm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7490'/%3E%3Cpath d='M8 17l8-7 8 7v8H8z' fill='white'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f7f6f3; --surface: #ffffff; --surface-2: #f1efea; --border: #e3e0d8;
+    --text: #1c1b19; --muted: #5f5b53; --faint: #8b867c;
+    --accent: #0e7490; --accent-soft: #e0f2f6; --accent-text: #0b5f75;
+    --shadow: 0 1px 2px rgba(28,27,25,.05), 0 4px 16px rgba(28,27,25,.04);
+    --frame-shadow: 0 1px 2px rgba(28,27,25,.06), 0 12px 40px rgba(28,27,25,.10);
+    --dim: rgba(15, 23, 42, .42);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413; --surface: #1d1c1a; --surface-2: #262522; --border: #34322e;
+      --text: #f2f0eb; --muted: #b3aea3; --faint: #858076;
+      --accent: #38bdd8; --accent-soft: #12333c; --accent-text: #7dd6e8;
+      --shadow: none; --frame-shadow: 0 0 0 1px #34322e;
+      --dim: rgba(0, 0, 0, .55);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent-text); text-underline-offset: 3px; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  header.top { background: var(--surface); border-bottom: 1px solid var(--border); }
+  header.top .in { max-width: 1320px; margin: 0 auto; padding: 22px 20px 20px; display: flex; flex-wrap: wrap; align-items: end; gap: 10px 32px; }
+  .back { font-size: 14px; font-weight: 500; text-decoration: none; display: inline-block; margin-bottom: 6px; }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-text); }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  h1 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; letter-spacing: -.02em; margin: 8px 0 6px; }
+  .sub { color: var(--muted); margin: 0; max-width: 70ch; }
+  .meta { margin-left: auto; font-size: 13px; color: var(--faint); text-align: right; }
+  .meta span { display: block; }
+
+  .layout { max-width: 1320px; margin: 0 auto; padding: 24px 20px 48px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; }
+  nav.steps { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow: auto; padding-right: 4px; }
+  nav.steps h2 { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--faint); margin: 18px 0 6px 10px; }
+  nav.steps h2:first-child { margin-top: 0; }
+  nav.steps ol { list-style: none; margin: 0; padding: 0; }
+  nav.steps a { display: flex; gap: 10px; align-items: baseline; padding: 6px 10px; border-radius: 10px; color: var(--muted); text-decoration: none; font-size: 14px; line-height: 1.35; }
+  nav.steps a:hover { background: var(--surface-2); color: var(--text); }
+  nav.steps a[aria-current="step"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+  nav.steps a .n { flex: none; width: 20px; font-variant-numeric: tabular-nums; color: var(--faint); font-size: 12px; text-align: right; }
+  nav.steps a[aria-current="step"] .n { color: var(--accent-text); }
+  .mobile-pick { display: none; }
+
+  main { min-width: 0; }
+  .stage-head { display: flex; flex-wrap: wrap; align-items: start; gap: 8px 24px; margin-bottom: 14px; }
+  .stage-head .txt { flex: 1 1 520px; }
+  .stage-head .count { font-size: 13px; color: var(--faint); }
+  h2.title { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; letter-spacing: -.015em; margin: 4px 0 8px; }
+  .intro { margin: 0; color: var(--muted); max-width: 80ch; }
+  .nav-btns { display: flex; gap: 8px; margin-left: auto; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; color: var(--text); }
+  .btn:hover:not(:disabled) { background: var(--surface-2); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 88%, #000); }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #0b1d22; } }
+
+  .progress { height: 3px; border-radius: 3px; background: var(--border); margin-bottom: 16px; overflow: hidden; }
+  .progress i { display: block; height: 100%; background: var(--accent); transition: width .25s ease; }
+
+  figure.frame { margin: 0; border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: var(--frame-shadow); border: 1px solid var(--border); }
+  .chrome { display: flex; align-items: center; gap: 12px; padding: 9px 14px; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+  .url { flex: 1; min-width: 0; font-size: 12.5px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 3px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .zoom { font-size: 12.5px; text-decoration: none; white-space: nowrap; }
+  .shot { position: relative; aspect-ratio: 1440 / 900; background: var(--surface-2); }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hl { position: absolute; border-radius: 10px; outline: 3px solid var(--accent); box-shadow: 0 0 0 9999px var(--dim); pointer-events: none; transition: left .2s ease, top .2s ease, width .2s ease, height .2s ease, opacity .2s ease; opacity: 0; }
+  .hl.on { opacity: 1; }
+  .mk { position: absolute; width: 30px; height: 30px; margin: -12px 0 0 -12px; border-radius: 50%; border: 2px solid #fff; background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25); padding: 0; z-index: 2; }
+  @media (prefers-color-scheme: dark) { .mk { color: #0b1d22; border-color: #0b1d22; } }
+  .mk::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; animation: pulse 2.4s ease-out infinite; }
+  .mk.on { transform: scale(1.12); }
+  .mk.on::after, .shot.has-active .mk::after { animation: none; }
+  @keyframes pulse { 0% { transform: scale(.7); opacity: .7; } 70%, 100% { transform: scale(1.35); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .mk::after { animation: none; } .hl, .progress i { transition: none; } }
+  .pop { position: absolute; z-index: 3; width: min(340px, 44%); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; box-shadow: 0 8px 30px rgba(0,0,0,.18); font-size: 14px; line-height: 1.5; opacity: 0; transform: translateY(4px); transition: opacity .15s ease, transform .15s ease; pointer-events: none; }
+  .pop.on { opacity: 1; transform: none; pointer-events: auto; }
+  .pop b { display: block; margin-bottom: 2px; }
+
+  .below { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 28px; margin-top: 18px; align-items: start; }
+  ol.spots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  ol.spots button { width: 100%; text-align: left; display: flex; gap: 12px; align-items: start; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); cursor: pointer; font-size: 14px; line-height: 1.45; box-shadow: var(--shadow); }
+  ol.spots button:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+  ol.spots button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  ol.spots .num { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; margin-top: 1px; }
+  @media (prefers-color-scheme: dark) { ol.spots .num { color: #0b1d22; } }
+  ol.spots b { display: block; font-weight: 600; }
+  ol.spots span.t { color: var(--muted); }
+  .hint { font-size: 13px; color: var(--faint); margin: 10px 0 0; }
+  kbd { font: 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px; padding: 2px 5px; background: var(--surface); }
+
+  footer { max-width: 1320px; margin: 0 auto; padding: 0 20px 40px; font-size: 13px; color: var(--faint); }
+
+  @media (max-width: 1000px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 14px 40px; }
+    .stage-head .txt { flex-basis: 100%; }
+    .nav-btns { margin-left: 0; width: 100%; }
+    .nav-btns .btn { flex: 1; justify-content: center; }
+    header.top .in { padding: 18px 14px; }
+    ol.spots { grid-template-columns: 1fr; }
+    .hint { display: none; }
+    nav.steps { display: none; }
+    .mobile-pick { display: block; width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; margin-bottom: 14px; }
+    .meta { margin-left: 0; text-align: left; }
+    .meta span { display: inline; margin-right: 14px; }
+    .pop { display: none; }
+    .below { grid-template-columns: 1fr; }
+    .mk { width: 22px; height: 22px; margin: -9px 0 0 -9px; font-size: 11px; border-width: 1.5px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <div>
+      <a class="back" href="../">← Terug naar het plan</a><br>
+      <span class="eyebrow">Rondleiding</span>
+      <h1>Het makelaarsportaal tot nu toe</h1>
+      <p class="sub">Een werkdag van een makelaar in 17 schermen: van het dashboard en de leads tot objectinvoer met BAG en Kadaster, biedingen, de inbox met AI en het portaal voor de verkoper. Klik op de nummers voor uitleg.</p>
+    </div>
+    <div class="meta"><span>Stand van 16 december 2026</span><span>Ontwikkelversie, nog niet live</span><span>Alle namen en gegevens zijn verzonnen demodata</span></div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="steps" aria-label="Stappen van de rondleiding" id="nav"></nav>
+  <main id="main">
+    <select class="mobile-pick" id="pick" aria-label="Stap kiezen"></select>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <div class="stage-head">
+      <div class="txt">
+        <div class="count"><span id="chapter"></span> · stap <span id="pos"></span> van <span id="total"></span></div>
+        <h2 class="title" id="title"></h2>
+        <p class="intro" id="intro"></p>
+      </div>
+      <div class="nav-btns">
+        <button class="btn" id="prev" type="button" aria-label="Vorige stap">← Vorige</button>
+        <button class="btn primary" id="next" type="button" aria-label="Volgende stap">Volgende →</button>
+      </div>
+    </div>
+    <figure class="frame">
+      <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url" id="url"></span><a class="zoom" id="zoom" target="_blank" rel="noopener">Groot bekijken ↗</a></div>
+      <div class="shot" id="shot">
+        <img id="img" alt="" width="1440" height="900">
+        <div class="hl" id="hl"></div>
+        <div class="pop" id="pop" role="status" aria-live="polite"></div>
+      </div>
+    </figure>
+    <div class="below">
+      <div>
+        <ol class="spots" id="spots"></ol>
+        <p class="hint">Toetsen: <kbd>←</kbd> <kbd>→</kbd> vorige en volgende stap, <kbd>1</kbd>–<kbd>5</kbd> een klikpunt, <kbd>Esc</kbd> uitleg sluiten.</p>
+      </div>
+    </div>
+  </main>
+</div>
+<footer>Screenshots van de ontwikkelversie van het makelaarsportaal, gemaakt op 16 december 2026. Schermen kunnen nog veranderen voor de pilot. AI-teksten in de screenshots zijn echt gegenereerd (Google Gemini) op basis van de demodata.</footer>
+
+<script id="data" type="application/json">[{"id": "dashboard", "chapter": "Start van de dag", "title": "Dashboard: wat moet ik vandaag doen?", "intro": "Na het inloggen ziet de makelaar meteen wat er vandaag speelt: nieuwe leads, open voorstellen, berichten die wachten en taken over de deadline.", "img": "img/dashboard.jpg", "spots": [{"x": 18.89, "y": 17.78, "w": 12.45, "h": 12.67, "title": "Cijfers van vandaag", "body": "Zes tegels met de stand van zaken. Rood betekent: hier ligt werk dat niet kan wachten."}, {"x": 18.89, "y": 33.11, "w": 52.04, "h": 22.89, "title": "AI Today", "body": "Een korte samenvatting van wat vandaag aandacht nodig heeft, opgebouwd uit leads, taken en berichten."}, {"x": 72.59, "y": 33.11, "w": 25.18, "h": 14.22, "title": "Agenda van vandaag", "body": "Bezichtigingen en afspraken van vandaag, met een link naar de volledige agenda."}, {"x": 20.9, "y": 1.94, "w": 34.16, "h": 2.22, "title": "Zoeken of vragen", "body": "Zoek op naam, adres of lead, of stel meteen een vraag aan de AI. Ook met ⌘K."}, {"x": 87.85, "y": 1.06, "w": 2.5, "h": 4, "title": "Meldingen", "body": "De bel rechtsboven toont deadlines, nieuwe biedingen en berichten. Verderop in de rondleiding staat hij open."}], "url": "makelaarsportaal › Home"}, {"id": "leads", "chapter": "CRM", "title": "Leads: de salespipeline als bord", "intro": "Elke lead is een kaart. Slepen naar de volgende kolom zet de fase om; de kaart onthoudt hoe lang hij al in een fase staat.", "img": "img/leads.jpg", "spots": [{"x": 18.89, "y": 17.78, "w": 78.89, "h": 4.67, "title": "Filters", "body": "Filter op bron, eigenaar, provincie en temperatuur."}, {"x": 19.65, "y": 29.67, "w": 19.58, "h": 17.56, "title": "Leadkaart", "body": "Contactpersoon, temperatuur (koud, lauw, warm), bron, plaats, eigenaar en het aantal dagen in deze fase."}, {"x": 65.07, "y": 26.33, "w": 5.82, "h": 2.22, "title": "Fasen", "body": "Nieuw → Contact gehad → Demo gehad → Voorstel → Gewonnen of verloren."}, {"x": 88.3, "y": 11.56, "w": 9.47, "h": 4, "title": "Nieuwe lead", "body": "Een lead toevoegen; de AI geeft hem daarna een score en een voorstel voor de volgende stap."}], "url": "makelaarsportaal › CRM › Leads"}, {"id": "contact", "chapter": "CRM", "title": "Nieuw contact: adres aanvullen uit de BAG", "intro": "Bij het invoeren van een persoon zoekt het adresveld mee in de BAG van het Kadaster. Na een keuze staan straat, huisnummer, postcode en plaats er goed in.", "img": "img/contact.jpg", "spots": [{"x": 20.35, "y": 42.78, "w": 50.42, "h": 4.22, "title": "Typ een stukje adres", "body": "Straat en huisnummer, of postcode en huisnummer. Of vul eerst de postcode in en typ hier alleen het huisnummer."}, {"x": 20.35, "y": 47.44, "w": 50.42, "h": 12.17, "title": "Suggesties uit de BAG", "body": "Kies met de muis of met de pijltjes en Enter. Daarna vult het portaal postcode en plaats in; alles blijft met de hand aan te passen."}, {"x": 20.35, "y": 26.33, "w": 24.65, "h": 4.22, "title": "Op naam zoeken kan niet", "body": "Waar iemand woont staat in de Basisregistratie Personen, en die is niet openbaar. Daarom werkt het vanuit het adres."}], "url": "makelaarsportaal › CRM › Personen › Nieuw contact"}, {"id": "objecten", "chapter": "Objecten", "title": "Objectinvoer: woningen voorbereiden voor Realworks", "intro": "Realworks laat geen objecten aanmaken via de API. Daarom bereidt de makelaar een woning hier voor, met gegevens uit de BAG, het Kadaster en AI-teksten, en neemt hij die daarna over in Realworks.", "img": "img/objecten.jpg", "spots": [{"x": 85.04, "y": 11.11, "w": 12.74, "h": 4, "title": "Nieuw object met AI", "body": "Begin met alleen een adres; BAG, energielabel en kadastrale gegevens worden erbij gezocht."}, {"x": 18.96, "y": 21.5, "w": 78.75, "h": 6.33, "title": "Concept", "body": "Nog in voorbereiding: teksten zijn er nog niet."}, {"x": 69.99, "y": 29.11, "w": 6.36, "h": 2.22, "title": "Status", "body": "Concept → goedgekeurd → in Realworks. Goedkeuren doet de makelaar zelf; de AI keurt niets."}], "url": "makelaarsportaal › Objecten"}, {"id": "object-bag", "chapter": "Objecten", "title": "Object: BAG, energielabel en Kadaster", "intro": "Bij een nieuw object haalt het portaal zelf de openbare gegevens op. De makelaar hoeft die niet over te typen.", "img": "img/object-bag.jpg", "spots": [{"x": 18.89, "y": 20, "w": 78.89, "h": 5.56, "title": "Vijf stappen", "body": "Adres → aanvullen → AI-teksten → goedkeuren → naar Realworks."}, {"x": 18.89, "y": 27.78, "w": 38.75, "h": 29.22, "title": "Uit de BAG", "body": "Bouwjaar, oppervlakte, gebruiksdoel en status, rechtstreeks uit de Basisregistratie Adressen en Gebouwen."}, {"x": 59.03, "y": 27.78, "w": 38.75, "h": 29.22, "title": "Energielabel", "body": "Uit EP-Online als daar een label is; anders vult de makelaar het zelf in."}, {"x": 20.35, "y": 67.67, "w": 22.22, "h": 24.44, "title": "Kadastrale kaart", "body": "Het perceel en de buren uit de kadastrale kaart van PDOK. Gratis en openbaar."}, {"x": 43.96, "y": 84.11, "w": 52.36, "h": 5.33, "title": "Appartement herkend", "body": "Bij een appartement telt de perceeloppervlakte niet als perceel van de woning; het portaal zegt dat er zelf bij."}], "url": "makelaarsportaal › Objecten › Lekkedakstraat 7, Utrecht"}, {"id": "object-teksten", "chapter": "Objecten", "title": "AI-teksten op basis van de feiten", "intro": "De AI schrijft de korte omschrijving, aanbiedingstekst, indeling en kenmerken. Alleen uit wat in de BAG staat en wat de makelaar heeft ingevuld; wat ontbreekt, wordt een [invulplek].", "img": "img/object-teksten.jpg", "spots": [{"x": 86.09, "y": 12.17, "w": 10.23, "h": 3.11, "title": "Opnieuw schrijven", "body": "Eventueel met een eigen stijl, zoals \"warm en kort\". De tone-of-voice van het kantoor gaat altijd mee."}, {"x": 20.35, "y": 31.06, "w": 75.97, "h": 31.44, "title": "Aanbiedingstekst", "body": "Wervend maar zonder overdrijving; geen verzonnen afmetingen, materialen of uitzicht."}, {"x": 58.89, "y": 64.28, "w": 37.43, "h": 20.78, "title": "Kenmerken", "body": "Korte punten, alleen uit de feiten. Alles blijft te bewerken voordat het object wordt goedgekeurd."}, {"x": 20.35, "y": 89.5, "w": 18.85, "h": 1.78, "title": "Goedgekeurd door een mens", "body": "Wie wanneer goedkeurde, staat erbij. Elke AI-tekst wordt met bronnen vastgelegd."}], "url": "makelaarsportaal › Objecten › Kromme Muurweg 13, Gouda"}, {"id": "object-realworks", "chapter": "Objecten", "title": "Kopieerblokken voor Realworks", "intro": "Per tabblad in Realworks een blok met precies de velden die daar staan. Kopieer veld voor veld, of een heel tabblad in één keer.", "img": "img/object-realworks.jpg", "spots": [{"x": 20.35, "y": 20.61, "w": 37.43, "h": 42.61, "title": "Eén blok per tabblad", "body": "Algemeen, bouw en oppervlakte, kadastrale gegevens, indeling, buitenruimte, energie en teksten."}, {"x": 48.9, "y": 21.97, "w": 7.7, "h": 3.33, "title": "Kopieer tabblad", "body": "Zet alle velden van het tabblad tegelijk op het klembord om in Realworks te plakken."}, {"x": 20.35, "y": 65, "w": 37.43, "h": 26.94, "title": "Kadaster erbij", "body": "Gemeente, sectie, perceelnummer en grootte, direct uit de kadastrale kaart."}, {"x": 87.53, "y": 9.83, "w": 8.79, "h": 3.11, "title": "In Realworks gezet", "body": "Afvinken als het object in Realworks staat; daarna is het concept klaar."}], "url": "makelaarsportaal › Objecten › Kromme Muurweg 13, Gouda"}, {"id": "transacties", "chapter": "Transacties", "title": "Transacties: van eerste bod tot verkocht", "intro": "Per object de biedingen en de stand van de verkoop. De status van het object volgt de biedingen vanzelf.", "img": "img/transacties.jpg", "spots": [{"x": 18.89, "y": 17.33, "w": 16.69, "h": 4.22, "title": "Lopend, verkocht, alle", "body": "Snel wisselen tussen lopende verkopen en wat al verkocht is."}, {"x": 78.05, "y": 29.89, "w": 16.04, "h": 1.78, "title": "Eerstvolgende deadline", "body": "Bij een verkoop onder voorbehoud staat de eerstvolgende deadline er meteen bij, met het aantal dagen dat nog rest."}, {"x": 77.62, "y": 38.22, "w": 16.47, "h": 1.78, "title": "Biedingen", "body": "Hoogste bod en hoe dat zich verhoudt tot de vraagprijs."}], "url": "makelaarsportaal › Transacties"}, {"id": "transactie", "chapter": "Transacties", "title": "Verkocht onder voorbehoud: deadlines bewaken", "intro": "Bij het accepteren van een bod krijgt elk voorbehoud een deadline. Het portaal stelt de gebruikelijke termijnen voor en houdt ze daarna in de gaten.", "img": "img/transactie.jpg", "spots": [{"x": 21.53, "y": 45.56, "w": 73.61, "h": 3.33, "title": "Voorbehoud met deadline", "body": "Datum wijzigen, afgerond, of \"koper roept in\" als de koper zich op het voorbehoud beroept."}, {"x": 41.01, "y": 46.11, "w": 5.63, "h": 2.22, "title": "Bijna verlopen", "body": "Twee dagen vooraf komt er een taak en een melding voor de makelaar."}, {"x": 76.63, "y": 26.44, "w": 9.99, "h": 3.11, "title": "Definitief verkopen", "body": "Kan pas als alle voorbehouden zijn afgerond. Tot die tijd staat de knop uit."}, {"x": 20.35, "y": 66, "w": 11.2, "h": 2.67, "title": "Back-upbiedingen", "body": "Een nieuw bod kan worden vastgelegd; accepteren kan pas als de koop niet doorgaat."}], "url": "makelaarsportaal › Transacties › Lindelaan 8, Utrecht"}, {"id": "inbox", "chapter": "Communicatie", "title": "Inbox met een AI-concept", "intro": "E-mail, WhatsApp, telefoon en berichten uit het klantportaal in één lijst. De AI schrijft een concept-antwoord; de makelaar leest het na en verstuurt zelf.", "img": "img/inbox.jpg", "spots": [{"x": 18.89, "y": 16.56, "w": 39.76, "h": 3.78, "title": "Kanalen", "body": "Filter op e-mail, WhatsApp, telefoon, portaal of notitie, of alleen wat nog onbeantwoord is."}, {"x": 18.96, "y": 35.41, "w": 30.42, "h": 10.19, "title": "Gekoppeld aan contact en object", "body": "Elk bericht hangt aan een persoon en een woning, zodat de AI de context kent."}, {"x": 52.57, "y": 57.44, "w": 43.75, "h": 15.33, "title": "Concept-antwoord", "body": "Geschreven met de gegevens van het dossier en de tone-of-voice van het kantoor. Niets gaat weg zonder dat de makelaar op verzenden klikt."}, {"x": 52.57, "y": 35, "w": 10.7, "h": 3.11, "title": "Acties herkennen", "body": "Haalt taken en afspraken uit het bericht, zoals \"fotograaf donderdag 10:00\", als voorstel om aan te maken."}], "url": "makelaarsportaal › Communicatie › Inbox"}, {"id": "meldingen", "chapter": "Communicatie", "title": "Meldingen achter de bel", "intro": "Alle meldingen in één paneel, zoals je dat van YouTube kent. Een melding openen brengt je naar de plek waar iets moet gebeuren.", "img": "img/meldingen.jpg", "spots": [{"x": 59.3, "y": 12.83, "w": 30.97, "h": 13.11, "title": "Melding", "body": "Met pictogram, tijd en de foto van de woning als die erbij hoort. Een blauwe stip betekent ongelezen."}, {"x": 79.94, "y": 7.83, "w": 6.44, "h": 2.67, "title": "Alles gelezen", "body": "In één keer alles als gelezen markeren. Per melding kan het ook, net als verwijderen."}, {"x": 86.94, "y": 7.39, "w": 2.22, "h": 3.56, "title": "Instellingen", "body": "Kies of je alles wilt zien of alleen het urgente: verlopen deadlines, nieuwe biedingen en hoge leadscores."}], "url": "makelaarsportaal › Home › Meldingen"}, {"id": "agenda", "chapter": "Planning", "title": "Agenda en taken", "intro": "De week van het kantoor met bezichtigingen, fotografen en controles. Taken met een deadline staan ernaast; de AI kan taken voorstellen.", "img": "img/agenda.jpg", "spots": [{"x": 66.84, "y": 13.56, "w": 30.94, "h": 4.22, "title": "Per makelaar", "body": "De agenda van één makelaar of van het hele kantoor."}, {"x": 36.12, "y": 32.06, "w": 7.47, "h": 11.7, "title": "Afspraak", "body": "Met adres, contact en de makelaar die gaat."}, {"x": 79.31, "y": 46.67, "w": 18.47, "h": 28.11, "title": "Taken met deadline", "body": "Verlopen taken in rood. Taken met het label AI zijn door de AI voorgesteld en door een mens aangemaakt."}], "url": "makelaarsportaal › Agenda"}, {"id": "documenten", "chapter": "Planning", "title": "Documenten per object", "intro": "Een map per woning en een map voor het kantoor. Het portaal ziet welke stukken er nog ontbreken.", "img": "img/documenten.jpg", "spots": [{"x": 45.65, "y": 19.56, "w": 25.37, "h": 26.83, "title": "Map per woning", "body": "Opdracht tot dienstverlening, lijst van zaken, vragenlijst, meetrapport en kadastrale stukken bij elkaar."}, {"x": 61, "y": 41.78, "w": 4.53, "h": 1.83, "title": "Wat ontbreekt", "body": "Hoeveel verplichte stukken nog niet binnen zijn."}, {"x": 2.29, "y": 48.01, "w": 13.75, "h": 3.4, "title": "Ondertekenen", "body": "Digitaal laten ondertekenen; de keuze voor de aanbieder volgt nog."}], "url": "makelaarsportaal › Documenten"}, {"id": "copilot", "chapter": "AI", "title": "Copilot: vragen over je eigen gegevens", "intro": "De Copilot zoekt zelf in leads, taken, agenda en dossiers en antwoordt met bronnen. Wijzigen doet hij nooit zelf: hij stelt voor, de makelaar keurt goed.", "img": "img/copilot.jpg", "spots": [{"x": 40.49, "y": 25, "w": 33.47, "h": 40.49, "title": "Antwoord met bronnen", "body": "Uit de echte gegevens van het kantoor, met verwijzing naar het dossier."}, {"x": 41.67, "y": 62.3, "w": 31.11, "h": 1.74, "title": "Wat de AI deed", "body": "Welke gegevens de Copilot heeft opgehaald; elke AI-uitvoer wordt vastgelegd voor controle achteraf."}, {"x": 39.93, "y": 78.22, "w": 36.81, "h": 1.67, "title": "Voorstel, goedkeuring, uitvoering", "body": "Taken, notities en berichten komen als voorstel. Pas na een klik van de makelaar gebeurt er iets."}], "url": "makelaarsportaal › AI Studio › AI Assistent"}, {"id": "analyses", "chapter": "AI", "title": "AI-analyses van de pipeline", "intro": "Een analyse van alle leads met een focus naar keuze, of van één lead: kans op winst, volgende stap en een gespreksopener.", "img": "img/analyses.jpg", "spots": [{"x": 20.35, "y": 25.44, "w": 22.27, "h": 6.44, "title": "Focus kiezen", "body": "Algemene gezondheid, bronnen en kanalen, regio's of opvolging en doorlooptijd."}, {"x": 18.89, "y": 41.33, "w": 25.18, "h": 21.33, "title": "Eén lead analyseren", "body": "Kans op winst, de beste volgende stap en een zin om het gesprek mee te openen."}, {"x": 45.74, "y": 17.78, "w": 52.04, "h": 72.11, "title": "Resultaat", "body": "Bevindingen met onderbouwing uit de eigen cijfers. Elke analyse wordt bewaard."}], "url": "makelaarsportaal › AI Studio › Analyses"}, {"id": "verkopersportaal", "chapter": "Klant", "title": "Het portaal voor de verkoper", "intro": "De verkoper krijgt een persoonlijke link: geen account, geen wachtwoord. Hij ziet hoe het gaat met zijn woning en kan zelf reageren.", "img": "img/verkopersportaal.jpg", "spots": [{"x": 15.63, "y": 37.94, "w": 68.75, "h": 10.56, "title": "Hoe gaat het?", "body": "Weergaven, bezichtigingen en biedingen, altijd actueel."}, {"x": 15.56, "y": 52.17, "w": 33.33, "h": 25.78, "title": "Bezichtigingen en feedback", "body": "Wanneer er bezichtigingen zijn en wat kijkers ervan vonden."}, {"x": 65.59, "y": 2.47, "w": 18.85, "h": 1.78, "title": "Documenten, intake en berichten", "body": "De verkoper vult de intake in, ziet wat nog ondertekend moet worden en stuurt berichten die in de inbox van de makelaar landen."}], "url": "Portaal van de verkoper (persoonlijke link)"}, {"id": "instellingen-ai", "chapter": "Instellingen", "title": "AI-instellingen: Gemini en de stem van het kantoor", "intro": "De eigenaar koppelt hier de AI en bepaalt hoe die schrijft. Alle AI-functies in het portaal lopen nu via Google Gemini.", "img": "img/instellingen-ai.jpg", "spots": [{"x": 18.89, "y": 17.78, "w": 78.89, "h": 23.11, "title": "Gemini koppelen", "body": "Sleutel invoeren, model kiezen en de verbinding testen. De sleutel wordt versleuteld bewaard en is daarna niet meer leesbaar."}, {"x": 18.89, "y": 43.56, "w": 38.61, "h": 45.44, "title": "Tone-of-voice", "body": "Hoe het kantoor schrijft, zoals u-vorm, warm en zonder superlatieven. Gaat mee in elke AI-tekst."}, {"x": 59.17, "y": 43.56, "w": 38.61, "h": 45.44, "title": "Kennisbank", "body": "Procedures, courtage, richtlijnen en templates die de AI als kantoorcontext gebruikt."}], "url": "makelaarsportaal › Instellingen › AI"}]</script>
+<script>
+(() => {
+  const steps = JSON.parse(document.getElementById('data').textContent);
+  const $ = (id) => document.getElementById(id);
+  const nav = $('nav'), pick = $('pick'), img = $('img'), shot = $('shot'), hl = $('hl'), pop = $('pop'), list = $('spots');
+  let cur = 0, active = -1;
+
+  // Navigatie opbouwen, gegroepeerd per hoofdstuk.
+  let html = '', ch = null;
+  steps.forEach((s, i) => {
+    if (s.chapter !== ch) { if (ch !== null) html += '</ol>'; ch = s.chapter; html += `<h2>${s.chapter}</h2><ol>`; }
+    html += `<li><a href="#${s.id}" data-i="${i}"><span class="n">${i + 1}</span><span>${s.title}</span></a></li>`;
+    pick.add(new Option(`${i + 1}. ${s.title}`, s.id));
+  });
+  nav.innerHTML = html + '</ol>';
+  $('total').textContent = steps.length;
+
+  function setActive(k) {
+    const s = steps[cur];
+    active = (k === active || k < 0 || k >= s.spots.length) ? -1 : k;
+    shot.classList.toggle('has-active', active >= 0);
+    shot.querySelectorAll('.mk').forEach((m, j) => { m.classList.toggle('on', j === active); m.setAttribute('aria-pressed', j === active); });
+    list.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', j === active));
+    if (active < 0) { hl.classList.remove('on'); pop.classList.remove('on'); return; }
+    const p = s.spots[active], pad = 0.4;
+    Object.assign(hl.style, { left: `${p.x - pad}%`, top: `${p.y - pad * 1.6}%`, width: `${p.w + pad * 2}%`, height: `${p.h + pad * 3.2}%` });
+    hl.classList.add('on');
+    pop.innerHTML = `<b>${active + 1}. ${p.title}</b>${p.body}`;
+    // Uitleg onder of boven het klikpunt, binnen de screenshot.
+    const below = p.y + p.h < 62;
+    const left = Math.min(Math.max(p.x, 1), 55);
+    Object.assign(pop.style, below ? { top: `calc(${p.y + p.h}% + 12px)`, bottom: 'auto', left: `${left}%` } : { top: 'auto', bottom: `calc(${100 - p.y}% + 12px)`, left: `${left}%` });
+    pop.classList.add('on');
+  }
+
+  function show(i, push = true) {
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    const s = steps[cur];
+    active = -1;
+    img.src = s.img; img.alt = `Screenshot: ${s.title}`;
+    $('zoom').href = s.img;
+    $('url').textContent = s.url;
+    $('chapter').textContent = s.chapter; $('pos').textContent = cur + 1;
+    $('title').textContent = s.title; $('intro').textContent = s.intro;
+    $('bar').style.width = `${((cur + 1) / steps.length) * 100}%`;
+    $('prev').disabled = cur === 0; $('next').disabled = cur === steps.length - 1;
+    pick.value = s.id;
+    nav.querySelectorAll('a').forEach((a) => a.removeAttribute('aria-current'));
+    const here = nav.querySelector(`a[data-i="${cur}"]`);
+    here.setAttribute('aria-current', 'step');
+    // Alleen het menu zelf scrollen, niet het venster.
+    if (here.offsetTop < nav.scrollTop || here.offsetTop + here.offsetHeight > nav.scrollTop + nav.clientHeight) nav.scrollTop = here.offsetTop - 60;
+    shot.querySelectorAll('.mk').forEach((m) => m.remove());
+    s.spots.forEach((p, j) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'mk'; b.textContent = j + 1;
+      b.style.left = `${Math.max(p.x, 1.2)}%`; b.style.top = `${Math.max(p.y, 2)}%`;
+      b.setAttribute('aria-label', `Klikpunt ${j + 1}: ${p.title}`);
+      b.addEventListener('click', (e) => { e.stopPropagation(); setActive(j); });
+      shot.appendChild(b);
+    });
+    list.innerHTML = s.spots.map((p, j) => `<li><button type="button" data-j="${j}" aria-pressed="false"><span class="num">${j + 1}</span><span><b>${p.title}</b><span class="t">${p.body}</span></span></button></li>`).join('');
+    list.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { setActive(+b.dataset.j); if (window.innerWidth <= 1000) shot.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+    setActive(-1);
+    if (push && location.hash.slice(1) !== s.id) history.pushState(null, '', `#${s.id}`);
+    document.title = `${s.title} · Rondleiding makelaarsportaal`;
+    [cur + 1, cur - 1].forEach((k) => { if (steps[k]) new Image().src = steps[k].img; });
+  }
+
+  const fromHash = () => { const i = steps.findIndex((s) => s.id === location.hash.slice(1)); return i < 0 ? 0 : i; };
+  $('prev').addEventListener('click', () => show(cur - 1));
+  $('next').addEventListener('click', () => show(cur + 1));
+  pick.addEventListener('change', () => show(steps.findIndex((s) => s.id === pick.value)));
+  nav.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); show(+a.dataset.i); });
+  shot.addEventListener('click', () => setActive(-1));
+  window.addEventListener('popstate', () => show(fromHash(), false));
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('select, input, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowRight') { show(cur + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { show(cur - 1); e.preventDefault(); }
+    else if (e.key === 'Escape') setActive(-1);
+    else if (/^[1-9]$/.test(e.key)) setActive(+e.key - 1);
+  });
+  show(fromHash(), false);
+})();
+</script>
+</body>
+</html>
